@@ -64,15 +64,32 @@ export function MediaEmbed({ type, driveId, caption }: MediaEmbedProps) {
       ) : null}
 
       {type === "video" && inView && playing ? (
-        /* Playing: show iframe with controls */
-        <iframe
-          src={videoEmbedUrl}
-          className="w-full aspect-video border-0"
-          allow="autoplay; fullscreen"
-          allowFullScreen
-          onLoad={() => setLoaded(true)}
-          title={caption ?? "Video"}
-        />
+        <div>
+          <iframe
+            src={videoEmbedUrl}
+            className="w-full aspect-video border-0"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowFullScreen
+            onLoad={() => setLoaded(true)}
+            title={caption ?? "Video"}
+          />
+          {/* Fallback: buka langsung di Google Drive jika kontrol bermasalah */}
+          <div className="px-4 py-2 text-center border-t border-border-light dark:border-border-dark">
+            <a
+              href={`https://drive.google.com/file/d/${driveId}/view`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-pk-red hover:underline"
+            >
+              <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+              Buka di Google Drive
+            </a>
+          </div>
+        </div>
       ) : null}
 
       {type === "image" && inView ? (
