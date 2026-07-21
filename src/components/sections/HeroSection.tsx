@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { Badge } from "@/components/ui/Badge";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -27,13 +26,14 @@ export function HeroSection() {
     }) as const;
 
   return (
-    <SectionWrapper id="hero" className="min-h-screen flex items-center pt-16">
+    <section
+      id="hero"
+      className="min-h-screen flex items-center pt-16 py-16 md:py-20"
+    >
       <div className="container-main">
         <div className="max-w-3xl mx-auto text-center">
-          <motion.div
-            {...fadeUp(0)}
-            className="flex items-center justify-center gap-6 mb-8"
-          >
+          {/* Logos — instant, no animation delay */}
+          <div className="flex items-center justify-center gap-6 mb-8">
             <div className="relative w-14 h-14 md:w-16 md:h-16">
               <Image
                 src="/logos/logo-pemuda-katolik.png"
@@ -52,7 +52,7 @@ export function HeroSection() {
                 priority
               />
             </div>
-          </motion.div>
+          </div>
 
           <motion.div {...fadeUp(0.1)}>
             <span className="section-label">Laporan Perkembangan Studi</span>
@@ -103,6 +103,6 @@ export function HeroSection() {
           </motion.div>
         </div>
       </div>
-    </SectionWrapper>
+    </section>
   );
 }
