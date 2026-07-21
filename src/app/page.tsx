@@ -1,101 +1,76 @@
-import Image from "next/image";
+import { Navbar } from "@/components/layout/Navbar";
+import { DotIndicator } from "@/components/layout/DotIndicator";
+import { BackToTop } from "@/components/layout/BackToTop";
+import { Footer } from "@/components/layout/Footer";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { PendahuluanSection } from "@/components/sections/PendahuluanSection";
+import { SemesterCourses } from "@/components/sections/SemesterCourses";
+import { GradeTable } from "@/components/sections/GradeTable";
+import { AchievementSection } from "@/components/sections/AchievementSection";
+import { FieldProjectSection } from "@/components/sections/FieldProjectSection";
+import { OrganizationSection } from "@/components/sections/OrganizationSection";
+import { semester1Courses, semester2Courses } from "@/data/courses";
+import { semester1Grades, semester2Grades } from "@/data/grades";
+import {
+  achievementsSemester1,
+  achievementsSemester2,
+  fieldProject,
+} from "@/data/achievements";
+import { orgActivities } from "@/data/organization";
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <>
+      <Navbar />
+      <DotIndicator />
+      <BackToTop />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+      <main id="main-content">
+        <HeroSection />
+        <PendahuluanSection />
+
+        <SemesterCourses
+          id="semester-1-courses"
+          semester={1}
+          label="Semester Gasal 2025/2026"
+          period="8 September 2025"
+          courses={semester1Courses}
+        />
+
+        <GradeTable id="semester-1-grades" grades={semester1Grades} alt />
+
+        <AchievementSection
+          id="semester-1-podcast"
+          achievements={achievementsSemester1}
+        />
+
+        <SemesterCourses
+          id="semester-2-courses"
+          semester={2}
+          label="Semester Genap 2025/2026"
+          period="2 Maret 2026"
+          courses={semester2Courses}
+          alt
+        />
+
+        <GradeTable id="semester-2-grades" grades={semester2Grades} />
+
+        <AchievementSection
+          id="semester-2-boncafe"
+          achievements={achievementsSemester2}
+          alt
+        />
+
+        <FieldProjectSection id="obe-project" project={fieldProject} />
+
+        <OrganizationSection
+          id="organisasi"
+          activities={orgActivities}
+          alt
+        />
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+
+      <Footer />
+    </>
   );
 }

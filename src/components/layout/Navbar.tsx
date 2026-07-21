@@ -1,0 +1,149 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
+import { motion, AnimatePresence } from "framer-motion";
+import { useActiveSection } from "@/hooks/useActiveSection";
+import { useScrollProgress } from "@/hooks/useScrollProgress";
+import { NAV_LINKS } from "@/lib/constants";
+import { SunIcon, MoonIcon } from "@/components/icons";
+
+export function Navbar() {
+  const [mounted, setMounted] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const activeSection = useActiveSection();
+  const progress = useScrollProgress();
+  const { theme, setTheme } = useTheme();
+
+  useEffect(() => setMounted(true), []);
+
+  const handleNavClick = (id: string) => {
+    setMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  return (
+    <>
+      <div
+        className="fixed top-0 left-0 h-[3px] z-[100] bg-gradient-to-r from-pk-red to-pk-gold transition-[width] duration-150"
+        style={{ width: `${progress * 100}%` }}
+      />
+
+      <header className="fixed top-0 left-0 right-0 z-50 bg-surface-light/80 dark:bg-bg-dark/80 backdrop-blur-md border-b border-border-light dark:border-border-dark shadow-clay-sm dark:shadow-clay-sm-dark">
+        <nav className="container-main flex items-center justify-between h-16">
+          <button
+            onClick={() => handleNavClick("hero")}
+            className="flex items-center gap-2 group"
+          >
+            <span className="font-display text-lg font-bold text-text-primary dark:text-text-dark-primary group-hover:text-pk-red transition-colors">
+              Laporan Kuliah
+            </span>
+          </button>
+
+          <ul className="hidden md:flex items-center gap-1">
+            {NAV_LINKS.map((link) => (
+              <li key={link.id}>
+                <button
+                  onClick={() => handleNavClick(link.id)}
+                  className={`relative px-3 py-1.5 text-sm font-semibold rounded-full transition-colors ${
+                    activeSection === link.id
+                      ? "text-pk-red"
+                      : "text-text-secondary dark:text-text-dark-secondary hover:text-text-primary dark:hover:text-text-dark-primary"
+                  }`}
+                >
+                  {link.label}
+                  {activeSection === link.id && (
+                    <motion.div
+                      layoutId="nav-underline"
+                      className="absolute bottom-0 left-3 right-3 h-0.5 bg-pk-red rounded-full"
+                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                    />
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <div className="flex items-center gap-3">
+            {mounted && (
+              <button
+                onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                className="relative w-14 h-7 rounded-full shadow-clay-inner dark:shadow-clay-inner-dark bg-bg-light dark:bg-surface-dark flex items-center px-0.5 transition-colors"
+                aria-label="Toggle dark mode"
+              >
+                <motion.div
+                  className="w-6 h-6 rounded-full bg-surface-light dark:bg-surface-dark shadow-clay-md dark:shadow-clay-md-dark flex items-center justify-center"
+                  animate={{ x: theme === "dark" ? 28 : 0 }}
+                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                >
+                  {theme === "dark" ? (
+                    <MoonIcon className="w-3.5 h-3.5 text-pk-gold" />
+                  ) : (
+                    <SunIcon className="w-3.5 h-3.5 text-pk-gold" />
+                  )}
+                </motion.div>
+              </button>
+            )}
+
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-md shadow-clay-sm dark:shadow-clay-sm-dark bg-surface-light dark:bg-surface-dark"
+              aria-label="Toggle menu"
+            >
+              <motion.span
+                animate={menuOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
+                className="w-5 h-0.5 bg-text-primary dark:bg-text-dark-primary rounded-full"
+              />
+              <motion.span
+                animate={menuOpen ? { opacity: 0 } : { opacity: 1 }}
+                className="w-5 h-0.5 bg-text-primary dark:bg-text-dark-primary rounded-full"
+              />
+              <motion.span
+                animate={menuOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
+                className="w-5 h-0.5 bg-text-primary dark:bg-text-dark-primary rounded-full"
+              />
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm md:hidden"
+              onClick={() => setMenuOpen(false)}
+            />
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 400, damping: 35 }}
+              className="fixed top-0 right-0 bottom-0 z-40 w-64 bg-surface-light dark:bg-surface-dark shadow-clay-lg dark:shadow-clay-lg-dark md:hidden pt-20 px-6"
+            >
+              <ul className="flex flex-col gap-2">
+                {NAV_LINKS.map((link) => (
+                  <li key={link.id}>
+                    <button
+                      onClick={() => handleNavClick(link.id)}
+                      className={`w-full text-left px-4 py-2.5 rounded-md text-sm font-semibold transition-colors ${
+                        activeSection === link.id
+                          ? "bg-pk-red/10 text-pk-red"
+                          : "text-text-secondary dark:text-text-dark-secondary hover:bg-bg-light dark:hover:bg-bg-dark"
+                      }`}
+                    >
+                      {link.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
