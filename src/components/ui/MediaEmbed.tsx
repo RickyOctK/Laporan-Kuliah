@@ -15,12 +15,9 @@ export function MediaEmbed({ type, driveId, caption }: MediaEmbedProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "200px 0px" });
   const [loaded, setLoaded] = useState(false);
-  const [playing, setPlaying] = useState(false);
 
-  // Google Drive thumbnail API — works for both images and videos
   const thumbnailUrl = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1200`;
-  // Google Drive embed for videos
-  const videoEmbedUrl = `https://drive.google.com/file/d/${driveId}/preview`;
+  const driveViewUrl = `https://drive.google.com/file/d/${driveId}/view`;
 
   return (
     <motion.div
@@ -30,14 +27,17 @@ export function MediaEmbed({ type, driveId, caption }: MediaEmbedProps) {
       transition={{ duration: 0.5 }}
       className="rounded-md overflow-hidden shadow-clay-md dark:shadow-clay-md-dark bg-surface-light dark:bg-surface-dark"
     >
-      {/* Loading skeleton shown while thumbnail/iframe not yet loaded */}
-      {!loaded && <MediaSkeleton type={type} />}
+      {/* Skeleton placeholder — only before scroll into view */}
+      {!loaded && !inView && <MediaSkeleton type={type} />}
 
-      {type === "video" && inView && !playing ? (
-        <button
-          onClick={() => setPlaying(true)}
-          className="relative w-full aspect-video block group cursor-pointer"
-          aria-label="Putar video"
+      {/* ── Video: thumbnail → opens Google Drive in new tab ── */}
+      {type === "video" && inView && (
+        <a
+          href={driveViewUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative w-full aspect-video block group cursor-pointer bg-bg-light dark:bg-bg-dark"
+          aria-label={caption ?? "Tonton video di Google Drive"}
         >
           <Image
             src={thumbnailUrl}
@@ -49,7 +49,8 @@ export function MediaEmbed({ type, driveId, caption }: MediaEmbedProps) {
             sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 672px"
             unoptimized
           />
-          <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors">
+          {/* Play button overlay */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/20 group-hover:bg-black/35 transition-colors">
             <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-pk-red/90 flex items-center justify-center shadow-clay-red group-hover:scale-110 transition-transform">
               <svg
                 className="w-6 h-6 md:w-7 md:h-7 text-white ml-1"
@@ -59,23 +60,16 @@ export function MediaEmbed({ type, driveId, caption }: MediaEmbedProps) {
                 <path d="M8 5.14v14l11-7-11-7z" />
               </svg>
             </div>
+            <span className="text-white text-xs md:text-sm font-semibold bg-black/40 px-3 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+              Tonton di Google Drive
+            </span>
           </div>
-        </button>
-      ) : null}
+        </a>
+      )}
 
-      {type === "video" && inView && playing ? (
-        <iframe
-          src={videoEmbedUrl}
-          className="w-full aspect-video border-0 block"
-          allow="autoplay; fullscreen; picture-in-picture"
-          allowFullScreen
-          onLoad={() => setLoaded(true)}
-          title={caption ?? "Video"}
-        />
-      ) : null}
-
-      {type === "image" && inView ? (
-        <div className="relative w-full aspect-[4/3]">
+      {/* ── Image ── */}
+      {type === "image" && inView && (
+        <div className="relative w-full aspect-[4/3] bg-bg-light dark:bg-bg-dark">
           <Image
             src={thumbnailUrl}
             alt={caption ?? "Foto dokumentasi"}
@@ -87,28 +81,37 @@ export function MediaEmbed({ type, driveId, caption }: MediaEmbedProps) {
             unoptimized
           />
         </div>
-      ) : null}
+      )}
 
-      {(caption || (type === "video" && playing)) && (
-        <div className="px-4 py-2 flex items-center justify-between gap-3 flex-wrap">
+      {/* ── Caption footer ── */}
+      {(caption || type === "video") && (
+        <div className="px-4 py-2.5 flex items-center justify-between gap-3 flex-wrap">
           {caption && (
             <span className="text-xs text-text-muted dark:text-text-dark-muted font-mono">
               {caption}
             </span>
           )}
-          {type === "video" && playing && (
+          {type === "video" && (
             <a
-              href={`https://drive.google.com/file/d/${driveId}/view`}
+              href={driveViewUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[11px] font-semibold text-pk-red hover:underline shrink-0 ml-auto"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-pk-red hover:underline shrink-0 ml-auto"
             >
-              <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                className="w-3.5 h-3.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6" />
                 <polyline points="15 3 21 3 21 9" />
                 <line x1="10" y1="14" x2="21" y2="3" />
               </svg>
-              Buka di Drive
+              Tonton di Google Drive
             </a>
           )}
         </div>
