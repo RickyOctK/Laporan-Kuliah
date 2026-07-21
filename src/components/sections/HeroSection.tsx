@@ -73,10 +73,7 @@ export function HeroSection() {
               {SITE_CONFIG.author}
             </p>
             <p className="text-sm text-text-secondary dark:text-text-dark-secondary">
-              {SITE_CONFIG.nim}
-            </p>
-            <p className="text-sm text-text-secondary dark:text-text-dark-secondary">
-              {SITE_CONFIG.program} &mdash; {SITE_CONFIG.faculty}
+              {SITE_CONFIG.program}, {SITE_CONFIG.faculty}
             </p>
             <p className="text-sm text-text-secondary dark:text-text-dark-secondary">
               {SITE_CONFIG.university}
