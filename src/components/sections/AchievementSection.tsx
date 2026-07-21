@@ -89,7 +89,13 @@ function AchievementCard({
         </p>
 
         {achievement.media.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+          <div
+            className={
+              achievement.media.length === 1
+                ? "max-w-2xl mx-auto mb-4"
+                : "grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4"
+            }
+          >
             {achievement.media.map((m, i) => (
               <MediaEmbed
                 key={i}

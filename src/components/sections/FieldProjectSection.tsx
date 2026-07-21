@@ -73,7 +73,7 @@ export function FieldProjectSection({
               </p>
 
               {project.media.length > 0 && (
-                <div className="max-w-2xl">
+                <div className="max-w-2xl mx-auto">
                   <MediaEmbed
                     type={project.media[0].type}
                     driveId={project.media[0].driveId}

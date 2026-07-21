@@ -14,9 +14,12 @@ export function MediaEmbed({ type, driveId, caption }: MediaEmbedProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "200px 0px" });
   const [loaded, setLoaded] = useState(false);
+  const [playing, setPlaying] = useState(false);
 
-  const videoUrl = `https://drive.google.com/file/d/${driveId}/preview`;
-  const imageUrl = `https://drive.google.com/uc?export=view&id=${driveId}`;
+  // Google Drive thumbnail API — works for both images and videos
+  const thumbnailUrl = `https://drive.google.com/thumbnail?id=${driveId}&sz=w1200`;
+  // Google Drive embed for videos
+  const videoEmbedUrl = `https://drive.google.com/file/d/${driveId}/preview`;
 
   return (
     <motion.div
@@ -26,26 +29,61 @@ export function MediaEmbed({ type, driveId, caption }: MediaEmbedProps) {
       transition={{ duration: 0.5 }}
       className="rounded-md overflow-hidden shadow-clay-md dark:shadow-clay-md-dark bg-surface-light dark:bg-surface-dark"
     >
+      {/* Loading skeleton shown while thumbnail/iframe not yet loaded */}
       {!loaded && <MediaSkeleton type={type} />}
-      {type === "video" && inView ? (
+
+      {type === "video" && inView && !playing ? (
+        /* Video thumbnail with play button overlay */
+        <button
+          onClick={() => setPlaying(true)}
+          className="relative w-full aspect-video block group cursor-pointer"
+          aria-label="Putar video"
+        >
+          <img
+            src={thumbnailUrl}
+            alt={caption ?? "Thumbnail video"}
+            className={`w-full h-full object-cover ${loaded ? "block" : "hidden"}`}
+            onLoad={() => setLoaded(true)}
+            loading="lazy"
+          />
+          {/* Play button overlay */}
+          <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors">
+            <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-pk-red/90 flex items-center justify-center shadow-clay-red group-hover:scale-110 transition-transform">
+              <svg
+                className="w-6 h-6 md:w-7 md:h-7 text-white ml-1"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+            </div>
+          </div>
+        </button>
+      ) : null}
+
+      {type === "video" && inView && playing ? (
+        /* Playing: show iframe with controls */
         <iframe
-          src={videoUrl}
-          className={`w-full aspect-video border-0 ${loaded ? "block" : "hidden"}`}
-          allow="autoplay"
+          src={videoEmbedUrl}
+          className="w-full aspect-video border-0"
+          allow="autoplay; fullscreen"
           allowFullScreen
           onLoad={() => setLoaded(true)}
           title={caption ?? "Video"}
         />
       ) : null}
+
       {type === "image" && inView ? (
+        /* Image: show thumbnail (high-res) */
         <img
-          src={imageUrl}
+          src={thumbnailUrl}
           alt={caption ?? "Foto dokumentasi"}
           className={`w-full h-auto object-cover ${loaded ? "block" : "hidden"}`}
           onLoad={() => setLoaded(true)}
           loading="lazy"
         />
       ) : null}
+
       {caption && (
         <p className="px-4 py-2 text-xs text-text-muted dark:text-text-dark-muted font-mono">
           {caption}
