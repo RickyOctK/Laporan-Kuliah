@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import { MediaSkeleton } from "./MediaSkeleton";
 
@@ -33,20 +34,21 @@ export function MediaEmbed({ type, driveId, caption }: MediaEmbedProps) {
       {!loaded && <MediaSkeleton type={type} />}
 
       {type === "video" && inView && !playing ? (
-        /* Video thumbnail with play button overlay */
         <button
           onClick={() => setPlaying(true)}
           className="relative w-full aspect-video block group cursor-pointer"
           aria-label="Putar video"
         >
-          <img
+          <Image
             src={thumbnailUrl}
             alt={caption ?? "Thumbnail video"}
-            className={`w-full h-full object-cover ${loaded ? "block" : "hidden"}`}
+            fill
+            className={`object-cover ${loaded ? "opacity-100" : "opacity-0"}`}
             onLoad={() => setLoaded(true)}
             loading="lazy"
+            sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 672px"
+            unoptimized
           />
-          {/* Play button overlay */}
           <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors">
             <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-pk-red/90 flex items-center justify-center shadow-clay-red group-hover:scale-110 transition-transform">
               <svg
@@ -74,14 +76,18 @@ export function MediaEmbed({ type, driveId, caption }: MediaEmbedProps) {
       ) : null}
 
       {type === "image" && inView ? (
-        /* Image: show thumbnail (high-res) */
-        <img
-          src={thumbnailUrl}
-          alt={caption ?? "Foto dokumentasi"}
-          className={`w-full h-auto object-cover ${loaded ? "block" : "hidden"}`}
-          onLoad={() => setLoaded(true)}
-          loading="lazy"
-        />
+        <div className="relative w-full aspect-[4/3]">
+          <Image
+            src={thumbnailUrl}
+            alt={caption ?? "Foto dokumentasi"}
+            fill
+            className={`object-contain ${loaded ? "opacity-100" : "opacity-0"}`}
+            onLoad={() => setLoaded(true)}
+            loading="lazy"
+            sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 672px"
+            unoptimized
+          />
+        </div>
       ) : null}
 
       {caption && (
