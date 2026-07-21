@@ -2,26 +2,76 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    @apply font-body text-text-primary bg-bg-light antialiased;
+    line-height: 1.6;
+  }
+
+  .dark body,
+  .dark {
+    @apply text-text-dark-primary bg-bg-dark;
+  }
+
+  *:focus-visible {
+    @apply outline-none ring-2 ring-pk-red ring-offset-2 rounded-sm;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-main {
+    @apply max-w-container mx-auto px-4 md:px-6;
+  }
+
+  .section-label {
+    @apply font-mono text-[11px] tracking-[3px] text-pk-red uppercase mb-2;
+  }
+
+  .section-title {
+    @apply font-display text-[32px] md:text-[36px] font-bold text-text-primary leading-tight;
+    letter-spacing: -0.01em;
+  }
+
+  .dark .section-title {
+    @apply text-text-dark-primary;
+  }
+
+  .section-desc {
+    @apply text-sm text-text-muted max-w-[520px] mx-auto mt-3;
+  }
+
+  .dark .section-desc {
+    @apply text-text-dark-muted;
+  }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d4c8b8;
+    border-radius: 3px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #4a4035;
   }
 }
