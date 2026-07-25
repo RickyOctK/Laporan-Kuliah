@@ -1,6 +1,6 @@
 export interface AchievementMedia {
   type: "video" | "image";
-  driveId: string;
+  mediaId: string;
   caption?: string;
 }
 
@@ -19,7 +19,7 @@ export const achievementsSemester1: Achievement[] = [
     description:
       "Mendapatkan kesempatan menjadi perwakilan mahasiswa dalam pembuatan Video Podcast bersama Ibu Rizkya Dwijayanti, S.IP., M.IP selaku dosen pengampu mata kuliah Bahasa Inggris.",
     date: "Semester Gasal 2025/2026",
-    media: [{ type: "video", driveId: "1exgfsF0tpbnIruEZ2dUdcZ1FWkyr-RMD", caption: "Video Podcast Bahasa Inggris" }],
+    media: [{ type: "video", mediaId: "_3WJtV_oWbw", caption: "Video Podcast Bahasa Inggris" }],
   },
   {
     title: "Presentasi di DPRD Kabupaten Sidoarjo",
@@ -28,10 +28,10 @@ export const achievementsSemester1: Achievement[] = [
     date: "17 Desember 2025",
     location: "DPRD Kabupaten Sidoarjo",
     media: [
-      { type: "image", driveId: "1JVwn0bWOxMnxldV2TN9yESAJma0qQWV2", caption: "Dokumentasi Presentasi — Foto 1" },
-      { type: "image", driveId: "12UK6HleTmpB77S-UgAAJO545yzw_PWZT", caption: "Dokumentasi Presentasi — Foto 2" },
-      { type: "video", driveId: "1AqDvQT-ChdzWXcXYZbJsnCTytq20d2bT", caption: "Dokumentasi Presentasi — Video 1" },
-      { type: "video", driveId: "1rQn0kpzFaOM9dsM7_MkyFxn5vu3mdYki", caption: "Dokumentasi Presentasi — Video 2" },
+      { type: "image", mediaId: "1JVwn0bWOxMnxldV2TN9yESAJma0qQWV2", caption: "Dokumentasi Presentasi — Foto 1" },
+      { type: "image", mediaId: "12UK6HleTmpB77S-UgAAJO545yzw_PWZT", caption: "Dokumentasi Presentasi — Foto 2" },
+      { type: "video", mediaId: "PB6ddGVliqY", caption: "Dokumentasi Presentasi — Video 1" },
+      { type: "video", mediaId: "gPZV_0g9TsM", caption: "Dokumentasi Presentasi — Video 2" },
     ],
   },
 ];
@@ -44,8 +44,8 @@ export const achievementsSemester2: Achievement[] = [
     date: "20 Mei 2026",
     location: "Bon Cafe Gubeng, Surabaya",
     media: [
-      { type: "image", driveId: "1Szd6KiyBHucacR4CXrOyw84aYPIvdZ8Y", caption: "Dokumentasi — Foto" },
-      { type: "video", driveId: "1Z_IgfJH6o_d_N_Qy7dSZl5NCyfHLhZZU", caption: "Dokumentasi — Video" },
+      { type: "image", mediaId: "1Szd6KiyBHucacR4CXrOyw84aYPIvdZ8Y", caption: "Dokumentasi — Foto" },
+      { type: "video", mediaId: "wnVklWYBefY", caption: "Dokumentasi — Video" },
     ],
     externalLink: {
       label: "Publikasi Tribunnews",
@@ -60,5 +60,5 @@ export const fieldProject = {
     "Sebagai bagian dari Outcome Based Education (OBE) pada Mata Kuliah Administrasi Pembangunan, melakukan observasi terhadap Implementasi Pengembangan Pariwisata Berbasis Masyarakat di tingkat Desa/Kelurahan. Luaran berupa laporan dan video dokumenter.",
   date: "Semester Genap 2025/2026",
   location: "RT 03 & RT 05, RW 01, Kelurahan Banjar Sugihan, Kecamatan Manukan, Kota Surabaya",
-  media: [{ type: "video" as const, driveId: "1RySxVdhQxAMNhAidzjmYWNweT5HWCmgI", caption: "Video Dokumenter — Pariwisata Berbasis Masyarakat" }],
+  media: [{ type: "video" as const, mediaId: "-Nnq9maohVY", caption: "Video Dokumenter — Pariwisata Berbasis Masyarakat" }],
 };

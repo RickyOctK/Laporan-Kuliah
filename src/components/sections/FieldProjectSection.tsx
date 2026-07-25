@@ -76,7 +76,7 @@ export function FieldProjectSection({
                 <div className="max-w-2xl mx-auto">
                   <MediaEmbed
                     type={project.media[0].type}
-                    driveId={project.media[0].driveId}
+                    mediaId={project.media[0].mediaId}
                     caption={project.media[0].caption}
                   />
                 </div>

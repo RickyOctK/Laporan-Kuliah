@@ -100,7 +100,7 @@ function AchievementCard({
               <MediaEmbed
                 key={i}
                 type={m.type}
-                driveId={m.driveId}
+                mediaId={m.mediaId}
                 caption={m.caption}
               />
             ))}
