@@ -44,13 +44,6 @@ export function MapPinIcon({ className = "w-6 h-6" }: IconProps) {
     </svg>
   );
 }
-export function ChevronDownIcon({ className = "w-4 h-4" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points="6 9 12 15 18 9" />
-    </svg>
-  );
-}
 export function MoonIcon({ className = "w-4 h-4" }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

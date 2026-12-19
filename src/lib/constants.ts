@@ -3,7 +3,6 @@ export const SITE_CONFIG = {
   description:
     "Laporan perkembangan studi mahasiswa penerima beasiswa Pemuda Katolik — Universitas 17 Agustus 1945 Surabaya. Mencakup laporan akademik, prestasi, dan aktivitas organisasi.",
   author: "Ricky Octavianus Kuswanto",
-  nim: "1112500095",
   university: "Universitas 17 Agustus 1945 Surabaya",
   faculty: "Fakultas Ilmu Sosial dan Ilmu Politik",
   program: "Ilmu Administrasi Negara",
