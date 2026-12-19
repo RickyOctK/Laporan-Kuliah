@@ -17,7 +17,6 @@ export const SECTION_IDS = [
   "semester-1-courses",
   "semester-1-grades",
   "semester-1-podcast",
-  "semester-1-dprd",
   "semester-2-courses",
   "semester-2-grades",
   "semester-2-boncafe",
