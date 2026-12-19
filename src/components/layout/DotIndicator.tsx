@@ -12,7 +12,7 @@ export function DotIndicator({ activeSection }: DotIndicatorProps) {
   return (
     <nav
       className="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-3"
-      aria-label="Section navigation"
+      aria-label="Navigasi bagian halaman"
     >
       {SECTION_IDS.map((id, i) => {
         const isActive = activeSection === id;
@@ -22,7 +22,7 @@ export function DotIndicator({ activeSection }: DotIndicatorProps) {
             type="button"
             onClick={() => scrollToSection(id)}
             className="relative group"
-            aria-label={`Navigasi ke section ${i + 1}`}
+            aria-label={`Navigasi ke bagian ${i + 1} dari ${SECTION_IDS.length}`}
           >
             <motion.div
               animate={{
@@ -36,8 +36,11 @@ export function DotIndicator({ activeSection }: DotIndicatorProps) {
                   : undefined,
               }}
             />
-            <span className="absolute right-6 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[10px] font-mono text-white bg-text-primary dark:bg-text-dark-primary rounded-md opacity-0 group-hover:opacity-100 whitespace-nowrap pointer-events-none transition-opacity">
-              Section {i + 1}
+            <span
+              aria-hidden="true"
+              className="absolute right-6 top-1/2 -translate-y-1/2 px-2 py-0.5 text-[10px] font-mono text-white bg-text-primary dark:bg-text-dark-primary rounded-md opacity-0 group-hover:opacity-100 whitespace-nowrap pointer-events-none transition-opacity"
+            >
+              Bagian {i + 1}
             </span>
           </button>
         );

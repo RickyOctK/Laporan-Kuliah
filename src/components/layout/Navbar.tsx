@@ -126,7 +126,8 @@ export function Navbar({ activeSection }: NavbarProps) {
                 type="button"
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
                 className="relative w-14 h-7 rounded-full shadow-clay-inner dark:shadow-clay-inner-dark bg-bg-light dark:bg-surface-dark flex items-center px-0.5 transition-colors"
-                aria-label="Toggle dark mode"
+                aria-label={theme === "dark" ? "Aktifkan mode terang" : "Aktifkan mode gelap"}
+                aria-pressed={theme === "dark"}
               >
                 <motion.div
                   className="w-6 h-6 rounded-full bg-surface-light dark:bg-surface-dark shadow-clay-md dark:shadow-clay-md-dark flex items-center justify-center"
@@ -147,7 +148,7 @@ export function Navbar({ activeSection }: NavbarProps) {
               type="button"
               onClick={() => setMenuOpen(!menuOpen)}
               className="md:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-md shadow-clay-sm dark:shadow-clay-sm-dark bg-surface-light dark:bg-surface-dark"
-              aria-label="Toggle menu"
+              aria-label={menuOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
             >
