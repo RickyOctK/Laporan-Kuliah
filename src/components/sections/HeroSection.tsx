@@ -39,6 +39,7 @@ export function HeroSection() {
                 src="/logos/logo-pemuda-katolik.png"
                 alt="Logo Pemuda Katolik"
                 fill
+                sizes="(min-width: 768px) 64px, 56px"
                 className="object-contain"
                 priority
               />
@@ -48,6 +49,7 @@ export function HeroSection() {
                 src="/logos/logo-untag.png"
                 alt="Logo UNTAG Surabaya"
                 fill
+                sizes="(min-width: 768px) 64px, 56px"
                 className="object-contain"
                 priority
               />
