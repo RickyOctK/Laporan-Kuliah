@@ -33,3 +33,25 @@ export const NAV_LINKS = [
   { id: "semester-2-grades", label: "Nilai Semester 2" },
   { id: "organisasi", label: "Organisasi" },
 ] as const;
+
+export type NavId = (typeof NAV_LINKS)[number]["id"];
+
+/**
+ * Petakan section aktif ke item navbar terdekat sebelumnya.
+ * Section yang tidak punya item nav sendiri (mis. obe-project) ikut ke item nav sebelumnya.
+ */
+export function getActiveNavId(sectionId: string): NavId {
+  let activeNav: NavId = NAV_LINKS[0].id;
+
+  for (const id of SECTION_IDS) {
+    const navLink = NAV_LINKS.find((link) => link.id === id);
+    if (navLink) {
+      activeNav = navLink.id;
+    }
+    if (id === sectionId) {
+      return activeNav;
+    }
+  }
+
+  return activeNav;
+}

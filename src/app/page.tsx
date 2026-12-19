@@ -1,5 +1,4 @@
-import { Navbar } from "@/components/layout/Navbar";
-import { DotIndicator } from "@/components/layout/DotIndicator";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { Footer } from "@/components/layout/Footer";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -21,8 +20,7 @@ import { orgActivities } from "@/data/organization";
 export default function Home() {
   return (
     <>
-      <Navbar />
-      <DotIndicator />
+      <SiteChrome />
       <BackToTop />
 
       <main id="main-content">

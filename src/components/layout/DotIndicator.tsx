@@ -1,12 +1,13 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useActiveSection } from "@/hooks/useActiveSection";
 import { SECTION_IDS } from "@/lib/constants";
 
-export function DotIndicator() {
-  const activeSection = useActiveSection();
+interface DotIndicatorProps {
+  activeSection: string;
+}
 
+export function DotIndicator({ activeSection }: DotIndicatorProps) {
   return (
     <nav
       className="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-3"

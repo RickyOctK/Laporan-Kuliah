@@ -3,17 +3,20 @@
 import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 import { motion, AnimatePresence } from "framer-motion";
-import { useActiveSection } from "@/hooks/useActiveSection";
 import { useScrollProgress } from "@/hooks/useScrollProgress";
-import { NAV_LINKS } from "@/lib/constants";
+import { NAV_LINKS, getActiveNavId } from "@/lib/constants";
 import { SunIcon, MoonIcon } from "@/components/icons";
 
-export function Navbar() {
+interface NavbarProps {
+  activeSection: string;
+}
+
+export function Navbar({ activeSection }: NavbarProps) {
   const [mounted, setMounted] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const activeSection = useActiveSection();
   const progress = useScrollProgress();
   const { theme, setTheme } = useTheme();
+  const activeNavId = getActiveNavId(activeSection);
 
   useEffect(() => setMounted(true), []);
 
@@ -46,13 +49,13 @@ export function Navbar() {
                 <button
                   onClick={() => handleNavClick(link.id)}
                   className={`relative px-3 py-1.5 text-sm font-semibold rounded-full transition-colors ${
-                    activeSection === link.id
+                    activeNavId === link.id
                       ? "text-pk-red"
                       : "text-text-secondary dark:text-text-dark-secondary hover:text-text-primary dark:hover:text-text-dark-primary"
                   }`}
                 >
                   {link.label}
-                  {activeSection === link.id && (
+                  {activeNavId === link.id && (
                     <motion.div
                       layoutId="nav-underline"
                       className="absolute bottom-0 left-3 right-3 h-0.5 bg-pk-red rounded-full"
@@ -130,7 +133,7 @@ export function Navbar() {
                     <button
                       onClick={() => handleNavClick(link.id)}
                       className={`w-full text-left px-4 py-2.5 rounded-md text-sm font-semibold transition-colors ${
-                        activeSection === link.id
+                        activeNavId === link.id
                           ? "bg-pk-red/10 text-pk-red"
                           : "text-text-secondary dark:text-text-dark-secondary hover:bg-bg-light dark:hover:bg-bg-dark"
                       }`}
