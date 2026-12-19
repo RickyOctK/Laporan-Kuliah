@@ -16,8 +16,8 @@ export function MediaEmbed({ type, mediaId, caption }: MediaEmbedProps) {
   const inView = useInView(ref, { once: true, margin: "200px 0px" });
   const [loaded, setLoaded] = useState(false);
 
-  /* ── Image: Google Drive thumbnail ── */
   const driveThumbnailUrl = `https://drive.google.com/thumbnail?id=${mediaId}&sz=w1200`;
+  const aspectClass = type === "video" ? "aspect-video" : "aspect-[4/3]";
 
   return (
     <motion.div
@@ -27,12 +27,8 @@ export function MediaEmbed({ type, mediaId, caption }: MediaEmbedProps) {
       transition={{ duration: 0.5 }}
       className="rounded-md overflow-hidden shadow-clay-md dark:shadow-clay-md-dark bg-surface-light dark:bg-surface-dark"
     >
-      {/* Skeleton placeholder — only before scroll into view */}
-      {!loaded && !inView && <MediaSkeleton type={type} />}
-
-      {/* ── Video: YouTube iframe embed ── */}
-      {type === "video" && inView && (
-        <div className="relative w-full aspect-video bg-bg-light dark:bg-bg-dark">
+      <div className={`relative w-full ${aspectClass} bg-bg-light dark:bg-bg-dark`}>
+        {type === "video" && inView && (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${mediaId}`}
             title={caption ?? "Video YouTube"}
@@ -43,26 +39,31 @@ export function MediaEmbed({ type, mediaId, caption }: MediaEmbedProps) {
             className="absolute inset-0 w-full h-full"
             onLoad={() => setLoaded(true)}
           />
-        </div>
-      )}
+        )}
 
-      {/* ── Image: Google Drive thumbnail ── */}
-      {type === "image" && inView && (
-        <div className="relative w-full aspect-[4/3] bg-bg-light dark:bg-bg-dark">
+        {type === "image" && inView && (
           <Image
             src={driveThumbnailUrl}
             alt={caption ?? "Foto dokumentasi"}
             fill
-            className={`object-contain ${loaded ? "opacity-100" : "opacity-0"}`}
+            className={`object-contain transition-opacity duration-300 ${
+              loaded ? "opacity-100" : "opacity-0"
+            }`}
             onLoad={() => setLoaded(true)}
+            onError={() => setLoaded(true)}
             loading="lazy"
             sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 672px"
             unoptimized
           />
-        </div>
-      )}
+        )}
 
-      {/* ── Caption footer ── */}
+        {!loaded && (
+          <div className="absolute inset-0">
+            <MediaSkeleton type={type} />
+          </div>
+        )}
+      </div>
+
       {caption && (
         <div className="px-4 py-2.5 flex items-center gap-3 flex-wrap">
           <span className="text-xs text-text-muted dark:text-text-dark-muted font-mono">

@@ -1,6 +1,9 @@
 export function MediaSkeleton({ type }: { type: "video" | "image" }) {
   return (
-    <div className="w-full aspect-video rounded-md bg-bg-light dark:bg-bg-dark shadow-clay-inner dark:shadow-clay-inner-dark animate-pulse flex items-center justify-center">
+    <div
+      aria-hidden="true"
+      className="w-full h-full rounded-md bg-bg-light dark:bg-bg-dark shadow-clay-inner dark:shadow-clay-inner-dark animate-pulse flex items-center justify-center"
+    >
       <svg
         className="w-10 h-10 text-text-muted dark:text-text-dark-muted"
         fill="none"
