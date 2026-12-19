@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { SECTION_IDS } from "@/lib/constants";
+import { scrollToSection } from "@/lib/scroll";
 
 interface DotIndicatorProps {
   activeSection: string;
@@ -18,9 +19,8 @@ export function DotIndicator({ activeSection }: DotIndicatorProps) {
         return (
           <button
             key={id}
-            onClick={() =>
-              document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
-            }
+            type="button"
+            onClick={() => scrollToSection(id)}
             className="relative group"
             aria-label={`Navigasi ke section ${i + 1}`}
           >
