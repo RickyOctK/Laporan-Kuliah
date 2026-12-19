@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Laporan Perkembangan Kuliah — Ricky Octavianus Kuswanto
 
-## Getting Started
+Situs laporan perkembangan studi satu halaman (single-page) untuk Ricky Octavianus Kuswanto, mahasiswa Ilmu Administrasi Negara, Fakultas Ilmu Sosial dan Ilmu Politik, Universitas 17 Agustus 1945 Surabaya, penerima beasiswa kerja sama dengan Pemuda Katolik Komisariat Daerah Jawa Timur.
 
-First, run the development server:
+Live: <https://laporankuliah.vercel.app>
+
+## Isi Halaman
+
+- Hero & identitas mahasiswa
+- Pendahuluan (latar belakang beasiswa)
+- Mata kuliah & laporan nilai Semester 1 dan Semester 2
+- Prestasi & aktivitas (podcast, presentasi DPRD Sidoarjo, presentasi Bon Cafe)
+- Project lapangan OBE Administrasi Pembangunan
+- Aktivitas organisasi Pemuda Katolik Komda Jawa Timur
+- Mode terang/gelap, navigasi bagian, progress bar scroll, dan back-to-top
+
+## Tech Stack
+
+- Next.js 14 (App Router) + React 18 + TypeScript strict
+- Tailwind CSS 3.4 (token warna `pk-*`, shadow `shadow-clay-*`)
+- Framer Motion 12, next-themes, `next/font/google` (Playfair Display, Nunito, JetBrains Mono)
+
+## Menjalankan Lokal
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Struktur
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+src/
+├── app/            # layout.tsx (font, ThemeProvider, metadata), page.tsx (komposisi section), globals.css
+├── components/
+│   ├── layout/     # Navbar, SiteChrome, DotIndicator, BackToTop, Footer, FooterYear
+│   ├── sections/   # Hero, Pendahuluan, SemesterCourses, GradeTable, Achievement, FieldProject, Organization
+│   ├── ui/         # Badge, ClayCard, MediaEmbed, MediaSkeleton, SectionDivider, SectionWrapper
+│   └── icons/      # ikon SVG inline
+├── data/           # konten statis bertipe: courses, grades, achievements, organization
+├── hooks/          # useActiveSection, useReducedMotion, useScrollProgress
+└── lib/            # constants.ts (SITE_CONFIG, SECTION_IDS, NAV_LINKS), scroll.ts
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Mengubah Konten
 
-## Learn More
+Semua konten statis ada di `src/data/*.ts` (mata kuliah, nilai, prestasi & media, aktivitas organisasi). Metadata situs ada di `src/lib/constants.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+- Foto dokumentasi: Google Drive, ditampilkan via `https://drive.google.com/thumbnail?id=<ID>&sz=w1200` (gambar `unoptimized`).
+- Video: YouTube, di-embed via `https://www.youtube-nocookie.com/embed/<VIDEO_ID>` dan baru dimuat saat mendekati viewport.
+- Logo situs ada di `public/logos/`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Proyek dideploy di Vercel (production: <https://laporankuliah.vercel.app>).
