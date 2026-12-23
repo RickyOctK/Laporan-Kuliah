@@ -1,5 +1,5 @@
 export interface Course {
-  code: string;
+  code?: string;
   name: string;
   sks: number;
   lecturer: string;
@@ -25,4 +25,15 @@ export const semester2Courses: Course[] = [
   { code: "11124332", name: "Sistem Politik Indonesia", sks: 2, lecturer: "Dr. Achluddin Ibnu Rochim, SH., M.Si" },
   { code: "11124063", name: "Kebijakan Publik", sks: 3, lecturer: "Prof. Dr. V. Rudy Handoko, M.S" },
   { code: "11124282", name: "Administrasi Pembangunan", sks: 2, lecturer: "Dr. Bambang Kusbandrijo, M.S" },
+];
+
+export const semester3Courses: Course[] = [
+  { name: "Entrepreneurship", sks: 2, lecturer: "Dr. Muhammad Roisul Basyar, S.AP., M.KP" },
+  { name: "Bahasa Indonesia", sks: 2, lecturer: "Mohammad Alvian, M.Hum." },
+  { name: "Governansi & Pembangunan", sks: 3, lecturer: "Dr. Anggraeny Puspaningtyas, S.AP., M.AP." },
+  { name: "Pemerintahan Daerah", sks: 3, lecturer: "Dr. Endang Indartuti, M.Si." },
+  { name: "Keuangan Publik", sks: 3, lecturer: "Drs. Radjikan, M.Si." },
+  { name: "Aplikasi Teknologi Informasi", sks: 2, lecturer: "Dr. Yusuf Hariyoko, S.AP., M.AP." },
+  { name: "Metode Penelitian Administrasi & Kebijakan", sks: 3, lecturer: "Prof. Dr. V. Rudy Handoko, M.S." },
+  { name: "Pendidikan Kewarganegaraan", sks: 2, lecturer: "Purwo Darminto, S.H., M.H." },
 ];

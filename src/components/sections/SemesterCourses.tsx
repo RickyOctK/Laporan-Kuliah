@@ -48,7 +48,7 @@ export function SemesterCourses({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {courses.map((course, i) => (
               <motion.div
-                key={course.code}
+                key={course.code ?? `${course.name}-${i}`}
                 initial={reduced ? {} : { opacity: 0, scale: 0.95 }}
                 whileInView={reduced ? {} : { opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-40px" }}
@@ -68,9 +68,11 @@ export function SemesterCourses({
                         <h3 className="font-display text-[15px] font-bold text-text-primary dark:text-text-dark-primary leading-snug">
                           {course.name}
                         </h3>
-                        <p className="font-mono text-[10px] text-text-muted dark:text-text-dark-muted mt-0.5">
-                          {course.code}
-                        </p>
+                        {course.code && (
+                          <p className="font-mono text-[10px] text-text-muted dark:text-text-dark-muted mt-0.5">
+                            {course.code}
+                          </p>
+                        )}
                       </div>
                     </div>
                     <Badge variant="cream">{course.sks} SKS</Badge>
