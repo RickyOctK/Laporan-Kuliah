@@ -8,7 +8,7 @@ Live: <https://laporankuliah.vercel.app>
 
 - Hero & identitas mahasiswa
 - Pendahuluan (latar belakang beasiswa)
-- Mata kuliah & laporan nilai Semester 1 dan Semester 2
+- Mata kuliah & laporan nilai Semester 1 dan Semester 2, serta daftar mata kuliah Semester 3 (Gasal 2026/2027, 8 MK / 20 SKS)
 - Prestasi & aktivitas (podcast, presentasi DPRD Sidoarjo, presentasi Bon Cafe)
 - Project lapangan OBE Administrasi Pembangunan
 - Aktivitas organisasi Pemuda Katolik Komda Jawa Timur
@@ -52,6 +52,7 @@ Semua konten statis ada di `src/data/*.ts` (mata kuliah, nilai, prestasi & media
 - Foto dokumentasi: Google Drive, ditampilkan via `https://drive.google.com/thumbnail?id=<ID>&sz=w1200` (gambar `unoptimized`).
 - Video: YouTube, di-embed via `https://www.youtube-nocookie.com/embed/<VIDEO_ID>` dan baru dimuat saat mendekati viewport.
 - Logo situs ada di `public/logos/`.
+- Daftar mata kuliah ada di `src/data/courses.ts` (`semester1Courses`, `semester2Courses`, `semester3Courses`); `Course.code` opsional dan baris kode tidak ditampilkan bila kosong.
 
 ## Deployment
 
