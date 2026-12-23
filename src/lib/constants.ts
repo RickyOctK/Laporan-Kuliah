@@ -20,6 +20,7 @@ export const SECTION_IDS = [
   "semester-2-grades",
   "semester-2-boncafe",
   "obe-project",
+  "semester-3-courses",
   "organisasi",
 ] as const;
 
@@ -30,6 +31,7 @@ export const NAV_LINKS = [
   { id: "semester-1-grades", label: "Nilai Semester 1" },
   { id: "semester-2-courses", label: "Semester 2" },
   { id: "semester-2-grades", label: "Nilai Semester 2" },
+  { id: "semester-3-courses", label: "Semester 3" },
   { id: "organisasi", label: "Organisasi" },
 ] as const;
 

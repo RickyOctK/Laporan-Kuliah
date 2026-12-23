@@ -8,7 +8,7 @@ import { GradeTable } from "@/components/sections/GradeTable";
 import { AchievementSection } from "@/components/sections/AchievementSection";
 import { FieldProjectSection } from "@/components/sections/FieldProjectSection";
 import { OrganizationSection } from "@/components/sections/OrganizationSection";
-import { semester1Courses, semester2Courses } from "@/data/courses";
+import { semester1Courses, semester2Courses, semester3Courses } from "@/data/courses";
 import { semester1Grades, semester2Grades } from "@/data/grades";
 import {
   achievementsSemester1,
@@ -61,10 +61,18 @@ export default function Home() {
 
         <FieldProjectSection id="obe-project" project={fieldProject} />
 
+        <SemesterCourses
+          id="semester-3-courses"
+          semester={3}
+          label="Semester Gasal 2026/2027"
+          period="1 September 2026"
+          courses={semester3Courses}
+          alt
+        />
+
         <OrganizationSection
           id="organisasi"
           activities={orgActivities}
-          alt
         />
       </main>
 
