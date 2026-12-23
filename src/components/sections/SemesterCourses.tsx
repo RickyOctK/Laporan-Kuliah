@@ -75,7 +75,7 @@ export function SemesterCourses({
                         )}
                       </div>
                     </div>
-                    <Badge variant="cream">{course.sks} SKS</Badge>
+                    <Badge variant="cream" className="shrink-0 whitespace-nowrap">{course.sks} SKS</Badge>
                   </div>
                   <p className="text-xs text-text-secondary dark:text-text-dark-secondary pl-12">
                     Diampu oleh {course.lecturer}
